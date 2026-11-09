@@ -146,7 +146,16 @@ public class RouterosDevice {
     public void login() throws MikrotikApiException {
         logger.debug("Attempting login to {} ...", host);
         ApiConnection conn = ApiConnection.connect(SocketFactory.getDefault(), host, port, connectionTimeout);
-        conn.login(login, password);
+        try {
+            conn.login(login, password);
+        } catch (MikrotikApiException e) {
+            try {
+                conn.close();
+            } catch (ApiConnectionException closeError) {
+                logger.debug("Error closing connection after failed login", closeError);
+            }
+            throw e;
+        }
         logger.debug("Logged in to RouterOS at {} !", host);
         this.connection = conn;
     }
