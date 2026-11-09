@@ -16,9 +16,9 @@
 
   <dependencies>
     <dependency>
-      <groupId>me.legrange</groupId>
+      <groupId>io.github.praktimarc</groupId>
       <artifactId>mikrotik</artifactId>
-      <version>3.0.8</version>
+      <version>3.0.8-praktimarc.5</version>
       <scope>compile</scope>
     </dependency>
   </dependencies>

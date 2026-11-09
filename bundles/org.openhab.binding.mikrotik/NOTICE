@@ -11,3 +11,10 @@ https://www.eclipse.org/legal/epl-2.0/.
 == Source Code
 
 https://github.com/openhab/openhab-addons
+
+== Third-party Content
+
+mikrotik-java (praktimarc fork of GideonLeGrange/mikrotik-java)
+* License: Apache License 2.0
+* Project: https://github.com/praktimarc/mikrotik-java
+* Source:  https://github.com/praktimarc/mikrotik-java/tree/v3.0.8-praktimarc.5
