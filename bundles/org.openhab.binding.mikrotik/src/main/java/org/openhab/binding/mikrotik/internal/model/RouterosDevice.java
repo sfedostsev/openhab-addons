@@ -81,7 +81,7 @@ public class RouterosDevice {
     private @Nullable RouterosRouterboardInfo rbInfo;
     private RouterosWirelessType rbWirelessType = RouterosWirelessType.NONE;
 
-    private static Optional<RouterosInterfaceBase> createTypedInterface(Map<String, String> interfaceProps) {
+    static Optional<RouterosInterfaceBase> createTypedInterface(Map<String, String> interfaceProps) {
         RouterosInterfaceType ifaceType = RouterosInterfaceType.resolve(interfaceProps.get(PROP_TYPE_KEY));
         if (ifaceType == null) {
             return Optional.empty();
@@ -109,6 +109,8 @@ public class RouterosDevice {
                 return Optional.of(new RouterosL2TPSrvInterface(interfaceProps));
             case L2TP_CLIENT:
                 return Optional.of(new RouterosL2TPCliInterface(interfaceProps));
+            case SSTP_SERVER:
+                return Optional.of(new RouterosSSTPSrvInterface(interfaceProps));
             case LTE:
                 return Optional.of(new RouterosLTEInterface(interfaceProps));
             default:

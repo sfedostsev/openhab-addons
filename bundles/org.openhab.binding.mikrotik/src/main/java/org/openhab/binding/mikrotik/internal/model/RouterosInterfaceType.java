@@ -34,6 +34,7 @@ public enum RouterosInterfaceType {
     VETH("veth"), // docker containers create virtual ether ports
     L2TP_SERVER("l2tp-in"),
     L2TP_CLIENT("l2tp-out"),
+    SSTP_SERVER("sstp-in"),
     LTE("lte");
 
     private final String typeName;

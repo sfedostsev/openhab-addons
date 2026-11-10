@@ -110,6 +110,7 @@ At the moment the binding supports the following RouterOS interface types:
 - `lte`
 - `l2tp-in`
 - `l2tp-out`
+- `sstp-in`
 
 The interface Thing configuration parameters are:
 
