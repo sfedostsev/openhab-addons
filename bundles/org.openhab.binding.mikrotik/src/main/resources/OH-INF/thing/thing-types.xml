@@ -98,9 +98,10 @@
 			<channel id="authorizedClients" typeId="authorizedClients"/>
 			<!-- ppp & vpn interface channels -->
 			<channel id="upSince" typeId="upSince"/>
+			<channel id="ipAddress" typeId="ipAddress"/>
 		</channels>
 		<properties>
-			<property name="thingTypeVersion">1</property>
+			<property name="thingTypeVersion">2</property>
 		</properties>
 
 		<representation-property>name</representation-property>
@@ -425,6 +426,13 @@
 		<item-type>String</item-type>
 		<label>Default Name</label>
 		<description>Interface factory name</description>
+		<state readOnly="true"/>
+	</channel-type>
+
+	<channel-type id="ipAddress">
+		<item-type>String</item-type>
+		<label>IP Address</label>
+		<description>IP address(es) assigned to the interface</description>
 		<state readOnly="true"/>
 	</channel-type>
 

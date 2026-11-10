@@ -15,6 +15,7 @@ package org.openhab.binding.mikrotik.internal.model;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -56,6 +57,7 @@ public class RouterosDevice {
     public static final String PROP_CONFIG_SSID_KEY = "configuration.ssid";
 
     private static final String CMD_PRINT_IFACES = "/interface/print";
+    private static final String CMD_PRINT_IP_ADDRESSES = "/ip/address/print";
     private static final String CMD_UPDATE_CHECK = "/system/package/update/check-for-updates";
     private static final String CMD_PRINT_IFACE_TYPE_TPL = "/interface/%s/print";
     private static final String CMD_MONTOR_IFACE_MONITOR_TPL = "/interface/%s/monitor numbers=%s once";
@@ -270,6 +272,26 @@ public class RouterosDevice {
         return searchResult.orElse(null);
     }
 
+    /**
+     * Groups {@code /ip/address/print} rows by interface name. Disabled and invalid addresses are skipped, the prefix
+     * length is dropped and several addresses on one interface are joined with ", ".
+     */
+    static Map<String, String> ipAddressesByInterface(List<Map<String, String>> rows) {
+        Map<String, String> result = new LinkedHashMap<>();
+        for (Map<String, String> row : rows) {
+            String iface = row.get("interface");
+            String address = row.get("address");
+            if (iface == null || address == null || "true".equals(row.get("disabled"))
+                    || "true".equals(row.get("invalid"))) {
+                continue;
+            }
+            int slash = address.indexOf('/');
+            String ip = slash >= 0 ? address.substring(0, slash) : address;
+            result.merge(iface, ip, (a, b) -> a + ", " + b);
+        }
+        return result;
+    }
+
     @SuppressWarnings("null")
     private void updateInterfaceData() throws MikrotikApiException {
         ApiConnection conn = this.connection;
@@ -293,6 +315,17 @@ public class RouterosDevice {
                 this.interfaceCache.add(iface);
             }
         });
+
+        // Assign IP addresses; a failure here must not break the rest of the interface data
+        try {
+            Map<String, String> addresses = ipAddressesByInterface(conn.execute(CMD_PRINT_IP_ADDRESSES));
+            for (RouterosInterfaceBase ifaceModel : interfaceCache) {
+                String name = ifaceModel.getName();
+                ifaceModel.setIpAddress(name == null ? null : addresses.get(name));
+            }
+        } catch (MikrotikApiException e) {
+            logger.debug("Failed to read IP addresses from {}: {}", host, e.getMessage());
+        }
 
         // Checks if any new interfaces have been setup since last check
         Map<String, Map<String, String>> typedIfaceResponse = new HashMap<>();

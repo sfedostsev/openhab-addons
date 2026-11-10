@@ -136,6 +136,9 @@ public class MikrotikInterfaceThingHandler extends MikrotikBaseThingHandler<Inte
                 case MikrotikBindingConstants.CHANNEL_MAC:
                     newState = StateUtil.stringOrNull(iface.getMacAddress());
                     break;
+                case MikrotikBindingConstants.CHANNEL_IP_ADDRESS:
+                    newState = StateUtil.stringOrNull(iface.getIpAddress());
+                    break;
                 case MikrotikBindingConstants.CHANNEL_ENABLED:
                     newState = StateUtil.boolSwitchOrNull(iface.isEnabled());
                     break;

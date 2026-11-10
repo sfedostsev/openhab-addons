@@ -31,6 +31,7 @@ import org.openhab.binding.mikrotik.internal.util.Converter;
 @NonNullByDefault
 public abstract class RouterosInterfaceBase extends RouterosBaseData {
     protected @Nullable RouterosInterfaceType type;
+    private @Nullable String ipAddress;
 
     public RouterosInterfaceBase(Map<String, String> props) {
         super(props);
@@ -65,6 +66,18 @@ public abstract class RouterosInterfaceBase extends RouterosBaseData {
 
     public @Nullable String getName() {
         return getProp("name");
+    }
+
+    /**
+     * IP address(es) assigned to this interface, taken from {@code /ip/address/print} (without prefix length,
+     * comma-separated when there are several), or null when none is assigned.
+     */
+    public @Nullable String getIpAddress() {
+        return ipAddress;
+    }
+
+    public void setIpAddress(@Nullable String ipAddress) {
+        this.ipAddress = ipAddress;
     }
 
     public @Nullable String getComment() {

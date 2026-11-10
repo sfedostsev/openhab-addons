@@ -21,6 +21,11 @@
 				<type>mikrotik:poeOutPower</type>
 			</add-channel>
 		</instruction-set>
+		<instruction-set targetVersion="2">
+			<add-channel id="ipAddress">
+				<type>mikrotik:ipAddress</type>
+			</add-channel>
+		</instruction-set>
 	</thing-type>
 
 </update:update-descriptions>
