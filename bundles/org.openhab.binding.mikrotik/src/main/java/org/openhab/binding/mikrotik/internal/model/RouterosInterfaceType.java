@@ -35,6 +35,7 @@ public enum RouterosInterfaceType {
     L2TP_SERVER("l2tp-in"),
     L2TP_CLIENT("l2tp-out"),
     SSTP_SERVER("sstp-in"),
+    PPTP_SERVER("pptp-in"),
     LTE("lte");
 
     private final String typeName;

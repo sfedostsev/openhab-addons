@@ -111,6 +111,8 @@ public class RouterosDevice {
                 return Optional.of(new RouterosL2TPCliInterface(interfaceProps));
             case SSTP_SERVER:
                 return Optional.of(new RouterosSSTPSrvInterface(interfaceProps));
+            case PPTP_SERVER:
+                return Optional.of(new RouterosPPTPSrvInterface(interfaceProps));
             case LTE:
                 return Optional.of(new RouterosLTEInterface(interfaceProps));
             default:
