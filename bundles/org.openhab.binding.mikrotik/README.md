@@ -161,6 +161,7 @@ Common for all kinds of interfaces:
 | registeredClients | Number                  | Amount of clients registered to WiFi interface   | Populated only for `cap` interfaces            |
 | authorizedClients | Number                  | Amount of clients authorized by WiFi interface   | Populated only for `cap` interfaces            |
 | upSince           | DateTime                | Time when Thing got up                           | Populated only for `cap` interfaces            |
+| clientAddress     | String                  | Address the VPN client connects from             | Populated only for VPN server interfaces       |
 
 ## Text Configuration Example
 

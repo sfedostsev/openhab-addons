@@ -99,9 +99,10 @@
 			<!-- ppp & vpn interface channels -->
 			<channel id="upSince" typeId="upSince"/>
 			<channel id="ipAddress" typeId="ipAddress"/>
+			<channel id="clientAddress" typeId="clientAddress"/>
 		</channels>
 		<properties>
-			<property name="thingTypeVersion">2</property>
+			<property name="thingTypeVersion">3</property>
 		</properties>
 
 		<representation-property>name</representation-property>
@@ -433,6 +434,13 @@
 		<item-type>String</item-type>
 		<label>IP Address</label>
 		<description>IP address(es) assigned to the interface</description>
+		<state readOnly="true"/>
+	</channel-type>
+
+	<channel-type id="clientAddress">
+		<item-type>String</item-type>
+		<label>Client Address</label>
+		<description>Address the connected VPN client connects from</description>
 		<state readOnly="true"/>
 	</channel-type>
 

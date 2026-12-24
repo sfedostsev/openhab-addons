@@ -26,6 +26,11 @@
 				<type>mikrotik:ipAddress</type>
 			</add-channel>
 		</instruction-set>
+		<instruction-set targetVersion="3">
+			<add-channel id="clientAddress">
+				<type>mikrotik:clientAddress</type>
+			</add-channel>
+		</instruction-set>
 	</thing-type>
 
 </update:update-descriptions>

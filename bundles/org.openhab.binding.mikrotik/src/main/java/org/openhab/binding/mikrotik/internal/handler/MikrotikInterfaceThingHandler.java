@@ -17,6 +17,7 @@ import static org.openhab.core.thing.ThingStatus.*;
 import static org.openhab.core.thing.ThingStatusDetail.GONE;
 
 import java.math.BigDecimal;
+import java.math.BigInteger;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
@@ -38,6 +39,7 @@ import org.openhab.binding.mikrotik.internal.model.RouterosWlanInterface;
 import org.openhab.binding.mikrotik.internal.util.RateCalculator;
 import org.openhab.binding.mikrotik.internal.util.StateUtil;
 import org.openhab.core.library.types.OnOffType;
+import org.openhab.core.library.types.OpenClosedType;
 import org.openhab.core.thing.ChannelUID;
 import org.openhab.core.thing.Thing;
 import org.openhab.core.thing.ThingStatus;
@@ -101,7 +103,10 @@ public class MikrotikInterfaceThingHandler extends MikrotikBaseThingHandler<Inte
         if (routeros != null && cfg != null) {
             RouterosInterfaceBase rosInterface = routeros.findInterface(cfg.name);
             this.iface = rosInterface;
-            if (rosInterface == null) {
+            if (rosInterface == null && isDynamicInterface(cfg.name)) {
+                // The interface exists only while the client is connected: keep polling so that it is picked up again
+                resetRates();
+            } else if (rosInterface == null) {
                 String statusMsg = String.format("RouterOS interface %s is not found for thing %s", cfg.name,
                         getThing().getUID());
                 updateStatus(OFFLINE, GONE, statusMsg);
@@ -114,6 +119,20 @@ public class MikrotikInterfaceThingHandler extends MikrotikBaseThingHandler<Inte
         }
     }
 
+    /**
+     * RouterOS puts names of interfaces it creates per connection (e.g. {@code <sstp-user>}) in angle brackets.
+     */
+    private static boolean isDynamicInterface(String name) {
+        return name.startsWith("<") && name.endsWith(">");
+    }
+
+    private void resetRates() {
+        txByteRate.update(BigInteger.ZERO);
+        rxByteRate.update(BigInteger.ZERO);
+        txPacketRate.update(BigInteger.ZERO);
+        rxPacketRate.update(BigInteger.ZERO);
+    }
+
     @Override
     protected void refreshChannel(ChannelUID channelUID) {
         String channelID = channelUID.getIdWithoutGroup();
@@ -121,7 +140,10 @@ public class MikrotikInterfaceThingHandler extends MikrotikBaseThingHandler<Inte
         State newState = oldState;
         RouterosInterfaceBase iface = this.iface;
         if (iface == null) {
-            newState = UnDefType.NULL;
+            InterfaceThingConfig cfg = this.config;
+            boolean disconnected = MikrotikBindingConstants.CHANNEL_CONNECTED.equals(channelID) && cfg != null
+                    && isDynamicInterface(cfg.name);
+            newState = disconnected ? OpenClosedType.CLOSED : UnDefType.NULL;
         } else {
             switch (channelID) {
                 case MikrotikBindingConstants.CHANNEL_NAME:
@@ -368,6 +390,8 @@ public class MikrotikInterfaceThingHandler extends MikrotikBaseThingHandler<Inte
                 return StateUtil.stringOrNull(vpnSrv.getEncoding());
             case MikrotikBindingConstants.CHANNEL_UP_SINCE:
                 return StateUtil.timeOrNull(vpnSrv.getUptimeStart());
+            case MikrotikBindingConstants.CHANNEL_CLIENT_ADDRESS:
+                return StateUtil.stringOrNull(vpnSrv.getClientAddress());
             default:
                 return UnDefType.UNDEF;
         }

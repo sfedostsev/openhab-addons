@@ -96,6 +96,7 @@ public class MikrotikBindingConstants {
     // List of common wired + wireless client channels
     public static final String CHANNEL_SITE = "site";
     public static final String CHANNEL_IP_ADDRESS = "ipAddress";
+    public static final String CHANNEL_CLIENT_ADDRESS = "clientAddress";
     public static final String CHANNEL_BLOCKED = "blocked";
     public static final String CHANNEL_RECONNECT = "reconnect";
 }
